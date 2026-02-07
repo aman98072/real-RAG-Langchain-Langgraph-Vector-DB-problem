@@ -1,0 +1,17 @@
+# Core
+fastapi
+uvicorn
+python-dotenv
+
+# LangChain integrations
+langchain==0.2.14
+langchain-openai==0.1.22
+langchain-community==0.2.12
+langchain-text-splitters>=0.2.0
+langchain-qdrant>=0.1.6
+
+# Vector Database
+qdrant-client>=1.8.0
+
+# Document Processing
+pypdf>=4.2.0
