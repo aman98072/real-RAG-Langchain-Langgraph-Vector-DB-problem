@@ -25,4 +25,5 @@ def get_env(key: str, required: bool = True, default=None):
 
 OPENAI_API_KEY = get_env("OPENAI_API_KEY")
 QDRANT_URL = get_env("QDRANT_DB_URL")
+REDIS_URL = get_env("REDIS_URL")
 ENVIRONMENT = get_env("ENVIRONMENT", required=False, default="local")

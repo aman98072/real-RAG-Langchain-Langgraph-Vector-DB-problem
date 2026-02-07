@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 from app.models.tech_support_schema import UploadFileToVectorDBValidate, ChatRequestValidate
-from app.services.tech_support import chat_query, save_doc_to_db
+from app.services.tech_support import chat_query_stream, save_doc_to_db
+from fastapi.responses import StreamingResponse
 
 router = APIRouter()
 
@@ -16,7 +17,13 @@ def putFilesToDB(body: UploadFileToVectorDBValidate):
 
 @router.post('/chat')
 def userChat(body: ChatRequestValidate):
-    response = chat_query(body.message)
-    return {
-        "response": response
-    }
+    """Streaming response for faster UX"""
+    # response = chat_query(body.message)
+    # return {
+    #     "response": response
+    # }
+
+    return StreamingResponse(
+        chat_query_stream(body.message),
+        media_type="text/event-stream"
+    )

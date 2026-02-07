@@ -9,6 +9,13 @@ services:
     volumes:
       - qdrant_data:/qdrant/storage
 
+  redis:
+    image: redis:7-alpine
+    container_name: rag-redis
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+
   api:
     build: .
     container_name: tech-support-api
@@ -21,6 +28,8 @@ services:
       - .:/app
     depends_on:
       - qdrant
+      - redis
 
 volumes:
+  redis-data:
   qdrant_data:

@@ -15,3 +15,4 @@ qdrant-client>=1.8.0
 
 # Document Processing
 pypdf>=4.2.0
+redis==5.0.1

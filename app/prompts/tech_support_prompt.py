@@ -1,21 +1,3 @@
-# query_interpreter_prompt = """
-#     You are a query interpretation system.
-
-#     Your task:
-#     - Understand the user's intent.
-#     - Normalize the query into a standard issue description.
-#     - Do NOT answer the query.
-#     - Do NOT suggest solutions.
-
-#     Return ONLY valid JSON with keys:
-#     - intent
-#     - domain
-#     - keywords
-
-#     User Query:
-#     {query}
-# """
-
 query_interpreter_prompt = """
     You are a query interpretation system.
 
